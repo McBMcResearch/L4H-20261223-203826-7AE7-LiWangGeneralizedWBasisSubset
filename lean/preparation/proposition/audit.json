@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to three the size is six. Natural subtraction has no truncation at either place since n is at least three, and the cardinality is strictly positive and smaller than the full basis.",
+      "clause": "s5-09",
+      "conclusion": "The conjunction requires cardinality two to the n minus two to the power n minus two and strongest nonlocality through scalar preservation on all maximal complements.",
+      "definitions": "The column function implements the exact source signed flip formula. The overlap sum forms the matrix elements of a complement operator tensored with identity on the omitted qubit.",
+      "dependencies": "Use the proven equivalence in source Theorem 3(b) and the ordered-pair matrix kernel argument to pass from maximal complement tests to arbitrary bipartitions and positive effects.",
+      "hypotheses": "The conjecture uses the fixed W basis, not arbitrary pure states. The distinct Finset labels give orthogonal nonzero columns by Lemma 3 and the cardinality is three quarters of two to the n.",
+      "nonvacuity": "This is genuine simultaneous existence: even with the orthogonal full basis given, some six-subsets at n equal to three fail, so the subset property does not follow from membership alone.",
+      "quantifiers": "For every natural n at least three there must exist a single set S; the same S has the required cardinality and is tested for every singleton complement and every candidate complex operator.",
+      "scope_and_credit": "Li and Wang conjecture this fixed-family subset existence immediately after Example 2. Independent later proof or finite computations do not change its original source form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ea0db9aaefaf9b679ce6d310e044d389f50ae9cd21f5439d35d2cbb15f8d19a",
+  "repository": "lean4human/L4H-20261223-203826-7AE7-LiWangGeneralizedWBasisSubset",
+  "reviewer_operation": "site-review-YsjTM6WXeHbXeOvhI8DBKFQ-AZZ3EQ2zxSsCrgQ6Z1M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source conjecture asks for one subset of the fixed generalized W basis for every N at least three, with the stated size and local stability across every bipartition. The target existential Finset of indexed columns and universal complement scalar test cover both requirements.",
+  "source_digest": "c72457fad0e7cae8f5364091f0efbeb82989bef151c473696855101a96571e52",
+  "target_id": "proposition"
+}
