@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "We conjecture that the above statement should indeed hold",
+      "id": "s5-09",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2647b14bddba20b3b2f05c1246558dd9dbbfd3f",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the existence of the source's fixed-size subset uniformly in the number of qubits.",
+      "credit": "Li and Wang posed the fixed-basis subset assertion after Example 2. The exact parity construction is a local analytic result.",
+      "motivation": "The conjecture asks for a strongest nonlocal subset containing three quarters of the fixed basis columns for every allowed qubit count.",
+      "statement": "For every $N\\ge3$ the fixed generalized W basis contains a strongest-nonlocal subset of size $2^N-2^{N-2}$.",
+      "title": "Strongest nonlocal subsets of the generalized W basis"
+    },
+    "zh": {
+      "contribution": "形式化任意量子比特数下原文指定大小子集的存在性。",
+      "credit": "Li 与 Wang 在例 2 后提出固定基子集问题；奇偶构造为本地解析结果。",
+      "motivation": "该猜想要求对任意允许的量子比特数，从固定基中选出四分之三个列向量构成最强非定域集合。",
+      "statement": "对每个 $N\\ge3$，原定广义 W 基含有大小 $2^N-2^{N-2}$ 的最强非定域子集。",
+      "title": "固定广义 W 基的最强非定域子集"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-203826-7AE7-LiWangGeneralizedWBasisSubset",
+  "review_scope": {
+    "boundary_cases": "Includes N=3.",
+    "correspondence": {
+      "conclusion": "For every qubit count of at least three the fixed basis contains a strongest nonlocal subset with three quarters of the columns.",
+      "correspondence": "The displayed definition or claim is represented in its actual finite coordinates.",
+      "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+      "hypotheses": "Use the fixed signed W basis of Section 5 and ordinary orthogonality-preserving measurements on both sides of every cut.",
+      "reviewer": "site-review-YsjTM6WXeHbXeOvhI8DBKFQ-AZZ3EQ2zxSsCrgQ6Z1M",
+      "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+      "source_statement": "For every qubit count of at least three the fixed basis contains a strongest nonlocal subset with three quarters of the columns."
+    },
+    "dependencies": "Strict target and analytic proof; pending live Mathesis and registration.",
+    "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+    "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+    "preparer": "site-publication-a2647b14bddba20b3b2f05c1246558dd9dbbfd3f",
+    "reviewer": "site-review-YsjTM6WXeHbXeOvhI8DBKFQ-AZZ3EQ2zxSsCrgQ6Z1M",
+    "source_sha256": "c72457fad0e7cae8f5364091f0efbeb82989bef151c473696855101a96571e52",
+    "target_digest": "9dbf8d5017b5dd08713cca0c65e82cfe12076733643eba631dfdd2a964cdaa9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mao-Sheng Li",
+      "Yan-Ling Wang"
+    ],
+    "locator": "§5 p. 8, paragraph immediately after Example 2",
+    "path": "README.md",
+    "prior_credit": "Li and Wang posed the fixed-basis subset assertion after Example 2. The exact parity construction is a local analytic result.",
+    "revision": "a2647b14bddba20b3b2f05c1246558dd9dbbfd3f",
+    "sha256": "c72457fad0e7cae8f5364091f0efbeb82989bef151c473696855101a96571e52"
+  },
+  "source_digest": "c72457fad0e7cae8f5364091f0efbeb82989bef151c473696855101a96571e52",
+  "sources": {
+    "README.md": {
+      "sha256": "c72457fad0e7cae8f5364091f0efbeb82989bef151c473696855101a96571e52"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n\nabbrev LiWangW_Label (n : ℕ) := Fin n → Bool\n\nabbrev LiWangW_BlockLabel (n : ℕ) (k : Fin n) := {j : Fin n // j ≠ k} → Bool\n\ndef LiWangW_insertBit {n : ℕ} (k : Fin n) (s : Bool) (u : LiWangW_BlockLabel n k) :\n    LiWangW_Label n := fun j => if h : j = k then s else u ⟨j, h⟩\n\ndef LiWangW_flipBit {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : LiWangW_Label n :=\n  fun i => if i = j then !(x i) else x i\n\ndef LiWangW_prefixWeight {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : ℕ :=\n  (Finset.univ.filter fun i : Fin n => i < j ∧ x i = true).card\n\n/-- Unnormalized column of the signed Pauli sum in §5. -/\nnoncomputable def LiWangW_wColumn {n : ℕ} (x : LiWangW_Label n) (y : LiWangW_Label n) : ℂ :=\n  ∑ j : Fin n, if y = LiWangW_flipBit j x then (-1 : ℂ) ^ LiWangW_prefixWeight j x else 0\n\n/-- All matrix-unit coordinates of the physical operator E on the\ncomplement of k, tensored with the identity on k. -/\nnoncomputable def LiWangW_overlap {n : ℕ} (k : Fin n)\n    (E : Matrix (LiWangW_BlockLabel n k) (LiWangW_BlockLabel n k) ℂ)\n    (x y : LiWangW_Label n) : ℂ :=\n  ∑ s : Bool, ∑ u : LiWangW_BlockLabel n k, ∑ v : LiWangW_BlockLabel n k,\n    star (LiWangW_wColumn x (LiWangW_insertBit k s u)) * E u v *\n      LiWangW_wColumn y (LiWangW_insertBit k s v)\n\ndef LiWangW_strongestSubset {n : ℕ} (S : Finset (LiWangW_Label n)) : Prop :=\n  ∀ k : Fin n, ∀ E : Matrix (LiWangW_BlockLabel n k) (LiWangW_BlockLabel n k) ℂ,\n    (∀ x ∈ S, ∀ y ∈ S, x ≠ y → LiWangW_overlap k E x y = 0) →\n      ∃ lam : ℂ, ∀ u v : LiWangW_BlockLabel n k,\n        E u v = if u = v then lam else 0\n\n\n/-- Li–Wang, Quantum 7 (2023) 1101, §5 after Example 2:\na subset of the specified generalized W basis of the asserted cardinality\nis locally stable across every bipartition. Single-qubit complements give\nthe equivalent strongest-nonlocality criterion of source Theorem 3(b). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ∃ S : Finset (LiWangW_Label n),\n      S.card = 2 ^ n - 2 ^ (n - 2) ∧\n      LiWangW_strongestSubset S\n",
+    "state": "preparing",
+    "target_digest": "9dbf8d5017b5dd08713cca0c65e82cfe12076733643eba631dfdd2a964cdaa9d"
+  },
+  "target_id": "proposition"
+}
