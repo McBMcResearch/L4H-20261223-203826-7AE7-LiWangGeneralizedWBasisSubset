@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-203826-7AE7-LiWangGeneralizedWBasisSubset",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9dbf8d5017b5dd08713cca0c65e82cfe12076733643eba631dfdd2a964cdaa9d",
+      "source": {
+        "revision": "a2647b14bddba20b3b2f05c1246558dd9dbbfd3f",
+        "path": "README.md",
+        "sha256": "c72457fad0e7cae8f5364091f0efbeb82989bef151c473696855101a96571e52",
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 p. 8, paragraph immediately after Example 2",
+        "prior_credit": "Li and Wang posed the fixed-basis subset assertion after Example 2. The exact parity construction is a local analytic result."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $N\\ge3$ the fixed generalized W basis contains a strongest-nonlocal subset of size $2^N-2^{N-2}$.",
+          "title": "Strongest nonlocal subsets of the generalized W basis",
+          "value": "Formalize the existence of the source's fixed-size subset uniformly in the number of qubits."
+        },
+        "zh": {
+          "statement": "对每个 $N\\ge3$，原定广义 W 基含有大小 $2^N-2^{N-2}$ 的最强非定域子集。",
+          "title": "固定广义 W 基的最强非定域子集",
+          "value": "形式化任意量子比特数下原文指定大小子集的存在性。"
+        }
+      }
+    }
+  }
 }
